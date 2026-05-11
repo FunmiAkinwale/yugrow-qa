@@ -1,0 +1,31 @@
+{
+  "name": "yugrow-appium-tests",
+  "version": "1.0.0",
+  "description": "Appium automation framework for Yugrow - Behavioural, Coaching & Growth Platform",
+  "scripts": {
+    "test": "mocha --require ts-node/register --require src/utils/hooks.ts 'src/tests/**/*.spec.ts' --timeout 120000 --reporter mocha-allure-reporter",
+    "test:smoke": "mocha --require ts-node/register --require src/utils/hooks.ts 'src/tests/**/*.spec.ts' --timeout 120000 --grep @smoke --reporter mocha-allure-reporter",
+    "test:regression": "mocha --require ts-node/register --require src/utils/hooks.ts 'src/tests/**/*.spec.ts' --timeout 120000 --grep @regression --reporter mocha-allure-reporter",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "allure serve allure-results",
+    "report": "npm run allure:generate && npm run allure:open"
+  },
+  "dependencies": {
+    "@wdio/appium-service": "^9.0.0",
+    "appium": "^2.5.0",
+    "webdriverio": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.11",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.11.0",
+    "allure-commandline": "^2.27.0",
+    "appium-uiautomator2-driver": "^2.45.1",
+    "chai": "^4.4.1",
+    "mocha": "^10.3.0",
+    "mocha-allure-reporter": "^1.4.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
